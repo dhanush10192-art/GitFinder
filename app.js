@@ -1,0 +1,23 @@
+const github = new GitHub();
+
+const ui = new UI();
+
+
+const form = document.querySelector("form")
+
+form.addEventListener("submit", (e) =>{
+    e.preventDefault()
+
+    const getInput = document.querySelector("#search-user").value;
+
+    if(getInput === ""){
+        alert("Please Enter Text")
+    }else {
+        github.getUser(getInput) 
+        .then((data) => {
+            ui.showProfile(data)
+            const getInput = document.querySelector("#search-user").value ="";
+        })
+        .catch((err) => console.log(err))
+    }
+})
